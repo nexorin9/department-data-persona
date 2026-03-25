@@ -1,0 +1,191 @@
+# 科室数据人格画像 - 示例配置文件
+# 此文件展示所有可配置的参数及推荐值
+# 使用方法：将此文件复制为 config/default.yaml，或通过 CLI 指定路径
+
+version: "1.0.0"
+
+# ============================================================
+# 基线配置 (baseline)
+# ============================================================
+baseline:
+  # 基线窗口大小（月数）
+  # 推荐范围: 3-12 个月
+  # 较小值：更敏感，能快速检测变化
+  # 较大值：更稳定，减少误报
+  window_size: 6
+
+  # 标准差倍数，用于计算正常范围上下界
+  # 推荐范围: 1.5-3.0
+  num_std: 2.0
+
+  # EMA 平滑系数
+  # 推荐范围: 0.1-0.5
+  # 较小值：更平滑，响应慢
+  # 较大值：更敏感，响应快
+  ema_alpha: 0.3
+
+  # 分位数基线配置
+  quantile_window_size: 50
+  lower_quantile: 0.1
+  upper_quantile: 0.9
+
+  # 默认基线方法: 'sliding', 'ema', 'quantile'
+  default_method: 'sliding'
+
+# ============================================================
+# 漂移检测配置 (drift)
+# ============================================================
+drift:
+  # PSI（Population Stability Index）配置
+  # PSI 分箱数量
+  psi_bins: 10
+
+  # PSI 漂移阈值
+  # 推荐范围: 0.1-0.25
+  # < 0.1: 无显著变化
+  # 0.1-0.2: 轻微变化（关注）
+  # > 0.2: 显著变化（预警）
+  # > 0.25: 剧烈变化（强预警）
+  psi_threshold: 0.2
+
+  # KS 检验显著性水平
+  # 推荐范围: 0.01-0.1
+  ks_significance_level: 0.05
+
+  # EWMA 控制图配置
+  # EWMA 平滑系数
+  ewma_alpha: 0.1
+
+  # EWMA 控制图参数（通常为 2.5-3 倍标准差）
+  ewma_lambda: 2.5
+
+  # CUSUM 控制图配置
+  # CUSUM 参考值
+  cusum_k: 0.5
+
+  # CUSUM 阈值
+  cusum_h: 5.0
+
+  # 综合漂移检测权重（总和必须为 1.0）
+  psi_weight: 0.3
+  ks_weight: 0.25
+  ewma_weight: 0.25
+  cusum_weight: 0.2
+
+  # 综合漂移判断阈值
+  # 至少几种方法认为有漂移
+  drift_vote_threshold: 2
+
+  # 整体漂移分数阈值（0-1）
+  overall_drift_threshold: 0.3
+
+# ============================================================
+# 人格特征配置 (persona)
+# ============================================================
+persona:
+  # 人格特征权重（总和必须为 1.0）
+  # 根据实际业务需求调整权重：
+  # - 保守型管理风格: 提高 conservatism_weight
+  # - 激进型增长策略: 提高 aggression_weight
+  # - 强调数据稳定性: 提高 stability_weight
+  # - 关注数据波动风险: 提高 volatility_weight
+  # - 关注异常处理能力: 提高 anomaly_avoidance_weight
+  conservatism_weight: 0.2
+  aggression_weight: 0.2
+  stability_weight: 0.25
+  volatility_weight: 0.15
+  anomaly_avoidance_weight: 0.2
+
+  # 评分范围
+  score_min: 0.0
+  score_max: 100.0
+
+# ============================================================
+# 可视化配置 (visualization)
+# ============================================================
+visualization:
+  # 图表样式: 'seaborn', 'ggplot', 'classic', 'dark_background'
+  style: 'seaborn'
+
+  # 图表尺寸 (宽, 高)
+  figsize: [10, 8]
+
+  # DPI（分辨率）
+  dpi: 150
+
+  # 色板: 'Set2', 'Set1', 'Pastel1', 'Paired', 'Accent'
+  colormap: 'Set2'
+
+  # 雷达图配置
+  radar_alpha: 0.3
+
+  # 颜色配置（支持 HEX 颜色代码）
+  colors:
+    - '#2ecc71'  # 绿色
+    - '#3498db'  # 蓝色
+    - '#e74c3c'  # 红色
+    - '#f39c12'  # 橙色
+    - '#9b59b6'  # 紫色
+    - '#1abc9c'  # 青色
+    - '#34495e'  # 深灰
+    - '#e67e22'  # 深橙
+
+# ============================================================
+# 输出配置 (output)
+# ============================================================
+output:
+  # 输出目录
+  output_dir: 'output'
+
+  # 默认输出格式: 'json', 'markdown', 'all'
+  default_format: 'all'
+
+  # 文件命名包含时间戳
+  include_timestamp: true
+
+  # Markdown 报告模板: 'default'
+  markdown_template: 'default'
+
+  # JSON 报告配置
+  json_indent: 2
+  json_ensure_ascii: false
+
+# ============================================================
+# 数据处理配置 (data)
+# ============================================================
+data:
+  # 数据列名映射
+  department_col: '科室'
+  date_col: '上报日期'
+
+  # 数据清洗配置
+  # 是否删除重复记录
+  drop_duplicates: true
+
+  # 是否填充缺失值
+  fill_missing: false
+
+  # 缺失值填充策略: 'forward', 'backward', 'mean', 'median'
+  missing_strategy: 'forward'
+
+  # 每个科室最少记录数
+  min_records_per_department: 5
+
+  # 日期格式
+  date_format: '%Y-%m-%d'
+
+# ============================================================
+# 配置说明
+# ============================================================
+# 1. 权重调整建议：
+#    - 如果关注数据变化的敏感度：增加 aggression_weight
+#    - 如果关注数据稳定性：增加 stability_weight
+#    - 如果关注异常检测能力：增加 anomaly_avoidance_weight
+#
+# 2. 漂移阈值调整建议：
+#    - 高风险场景（金融、医疗）：降低阈值到 0.15-0.2
+#    - 低风险场景（一般业务）：可提高到 0.25-0.3
+#
+# 3. 基线窗口调整建议：
+#    - 快速变化业务（急诊、门诊）：3-6 个月
+#    - 稳定变化业务（住院、手术）：6-12 个月

@@ -1,0 +1,55 @@
+# Environment
+.env
+.venv/
+.venv/
+venv/
+
+# Data
+data/
+output/
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+
+# Linting/Type checking
+.ruff_cache/
+.mypy_cache/
+.ruff/
+*.flake8
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+score.json
+*.tmp
+*.temp
+temp/
+tmp/
